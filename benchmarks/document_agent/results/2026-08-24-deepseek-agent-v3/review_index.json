@@ -1,0 +1,388 @@
+{
+  "rev_5b89157955618d07": [
+    {
+      "case_id": "C01-01-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_99c522a30c9de94a"
+    }
+  ],
+  "rev_fc681b3ba0847060": [
+    {
+      "case_id": "C01-01-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_17c84c9a7772f17b"
+    }
+  ],
+  "rev_432d6c58807099e0": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_01a51ba8851b5308"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_01a51ba8851b5308"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_01a51ba8851b5308"
+    }
+  ],
+  "rev_69aacbdcbfcea61e": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_f001197ff04ea8f7"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_f001197ff04ea8f7"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_f001197ff04ea8f7"
+    }
+  ],
+  "rev_e4c9a021483cf182": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_e9234354ebfae960"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_e9234354ebfae960"
+    },
+    {
+      "case_id": "C05-01-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_e9234354ebfae960"
+    }
+  ],
+  "rev_123810dbf94798be": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_3d60d88b4a29eb06"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_3d60d88b4a29eb06"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_3d60d88b4a29eb06"
+    }
+  ],
+  "rev_fa719a2d7f9230e2": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_35cc6fe1d36ef2f0"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_35cc6fe1d36ef2f0"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_35cc6fe1d36ef2f0"
+    }
+  ],
+  "rev_506a04828776bdfb": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_a96fe431a4639f37"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_a96fe431a4639f37"
+    },
+    {
+      "case_id": "C05-02-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_a96fe431a4639f37"
+    }
+  ],
+  "rev_ed6b62215340a9a9": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_a4c0aee162a80cc8"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_a4c0aee162a80cc8"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_a4c0aee162a80cc8"
+    }
+  ],
+  "rev_f1f1135354cdae20": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_e943aebbefc24a88"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_e943aebbefc24a88"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_e943aebbefc24a88"
+    }
+  ],
+  "rev_c082d62968d132d7": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_7f2b456696b948ed"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_7f2b456696b948ed"
+    },
+    {
+      "case_id": "C05-03-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_7f2b456696b948ed"
+    }
+  ],
+  "rev_1407498eb0db9bee": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_f396a1ea6b4b88cc"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_f396a1ea6b4b88cc"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_f396a1ea6b4b88cc"
+    }
+  ],
+  "rev_d3731a93b3f280e9": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_6e7eb96031902d0b"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_6e7eb96031902d0b"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_6e7eb96031902d0b"
+    }
+  ],
+  "rev_89f84882a33c2f0e": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_09ab6426141e48ac"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "one_shot_llm",
+      "candidate_id": "arc_09ab6426141e48ac"
+    },
+    {
+      "case_id": "C05-04-dense",
+      "method": "document_agent",
+      "candidate_id": "arc_09ab6426141e48ac"
+    }
+  ],
+  "rev_e55b0d73b6b674a5": [
+    {
+      "case_id": "C01-02-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_4ef6a3d7cbce5f8d"
+    }
+  ],
+  "rev_09524ce189b7abe2": [
+    {
+      "case_id": "C01-02-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_e58e53743a4a7cea"
+    }
+  ],
+  "rev_c3082eed73549d96": [
+    {
+      "case_id": "C01-04-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_e5347b560ea2d803"
+    }
+  ],
+  "rev_b50d248c3911888e": [
+    {
+      "case_id": "C01-04-paragraph",
+      "method": "document_agent",
+      "candidate_id": "arc_79b3ecba8822d721"
+    }
+  ],
+  "rev_4bfb14f350011f1c": [
+    {
+      "case_id": "C02-01-table",
+      "method": "document_agent",
+      "candidate_id": "arc_65f1e21b75be2273"
+    }
+  ],
+  "rev_1ee16c792d94733d": [
+    {
+      "case_id": "C02-01-table",
+      "method": "document_agent",
+      "candidate_id": "arc_fe385326000fc317"
+    }
+  ],
+  "rev_31ce351025dbc552": [
+    {
+      "case_id": "C02-02-table",
+      "method": "document_agent",
+      "candidate_id": "arc_e2aad1a32c0c6ea1"
+    }
+  ],
+  "rev_c51a6ee2fab109db": [
+    {
+      "case_id": "C02-02-table",
+      "method": "document_agent",
+      "candidate_id": "arc_c009602e373ee72a"
+    }
+  ],
+  "rev_a8ab1ee42fb9c0ef": [
+    {
+      "case_id": "C02-03-table",
+      "method": "document_agent",
+      "candidate_id": "arc_36c65d6ccef954d2"
+    }
+  ],
+  "rev_17c0d35e5c46751f": [
+    {
+      "case_id": "C02-03-table",
+      "method": "document_agent",
+      "candidate_id": "arc_8c341f2df087c665"
+    }
+  ],
+  "rev_2cb2401ca10df39a": [
+    {
+      "case_id": "C02-04-table",
+      "method": "document_agent",
+      "candidate_id": "arc_81e87e277b9f8e7c"
+    }
+  ],
+  "rev_e63f7e2f71d9ce22": [
+    {
+      "case_id": "C02-04-table",
+      "method": "document_agent",
+      "candidate_id": "arc_c30e3a9078dc9fc4"
+    }
+  ],
+  "rev_dd7e29973889b748": [
+    {
+      "case_id": "C03-01-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_b69afe91853e6128"
+    }
+  ],
+  "rev_be56755b31d99e9a": [
+    {
+      "case_id": "C03-01-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_6d06400c59c97583"
+    }
+  ],
+  "rev_54e2a5494752fa35": [
+    {
+      "case_id": "C03-02-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_cbbbaa8327fcaaa7"
+    }
+  ],
+  "rev_5bb6563420ce3ec5": [
+    {
+      "case_id": "C03-02-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_46019595408281cf"
+    }
+  ],
+  "rev_cac72a9d9f441cc4": [
+    {
+      "case_id": "C03-03-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_d7341cf8da7fef39"
+    }
+  ],
+  "rev_2755667769791eb2": [
+    {
+      "case_id": "C03-03-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_7dbff71717959b06"
+    }
+  ],
+  "rev_fef73b2e60ffa488": [
+    {
+      "case_id": "C03-04-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_4761c63acc1775ec"
+    }
+  ],
+  "rev_a3aaf0670ccfae80": [
+    {
+      "case_id": "C03-04-multisection",
+      "method": "document_agent",
+      "candidate_id": "arc_f11d11ae1b3c6d83"
+    }
+  ],
+  "rev_593e9523ab98e1c6": [
+    {
+      "case_id": "C04-01-image",
+      "method": "document_agent",
+      "candidate_id": "arc_52c6fe6bd884a537"
+    }
+  ],
+  "rev_f2568d5fb6ecf3d0": [
+    {
+      "case_id": "C04-01-image",
+      "method": "document_agent",
+      "candidate_id": "arc_2c5eee8ff35dfb5a"
+    }
+  ],
+  "rev_f5f3e42d09c0d7b1": [
+    {
+      "case_id": "C04-04-image",
+      "method": "document_agent",
+      "candidate_id": "arc_61479e036d01ea57"
+    }
+  ],
+  "rev_e825df7e13797886": [
+    {
+      "case_id": "C04-04-image",
+      "method": "document_agent",
+      "candidate_id": "arc_387defc328b7ff36"
+    }
+  ]
+}

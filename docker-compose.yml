@@ -1,0 +1,146 @@
+services:
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: reportflow
+      POSTGRES_USER: reportflow
+      POSTGRES_PASSWORD: reportflow-dev-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - reportflow-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reportflow -d reportflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - reportflow-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  minio:
+    image: minio/minio:RELEASE.2024-06-13T22-53-53Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: reportflow
+      MINIO_ROOT_PASSWORD: reportflow-dev-only
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - reportflow-minio:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio-init:
+    image: minio/mc:RELEASE.2024-06-13T22-53-53Z
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        until mc alias set local http://minio:9000 reportflow reportflow-dev-only;
+        do sleep 2; done;
+        mc mb --ignore-existing local/reportflow
+
+  api:
+    image: reportflow:dev
+    build: .
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    stop_grace_period: 40s
+    restart: unless-stopped
+    env_file:
+      - .env
+    command:
+      - /bin/sh
+      - -c
+      - alembic upgrade head && exec python -m reportflow.api_server
+    environment:
+      REPORTFLOW_ENVIRONMENT: development
+      REPORTFLOW_DATABASE_URL: postgresql+asyncpg://reportflow:reportflow-dev-only@postgres:5432/reportflow
+      REPORTFLOW_REDIS_URL: redis://redis:6379/0
+      REPORTFLOW_S3_ENDPOINT_URL: http://minio:9000
+      REPORTFLOW_S3_BUCKET: reportflow
+      REPORTFLOW_S3_ACCESS_KEY_ID: reportflow
+      REPORTFLOW_S3_SECRET_ACCESS_KEY: reportflow-dev-only
+      REPORTFLOW_PDF_CONVERSION_ENABLED: "true"
+      REPORTFLOW_PDF_CONVERTER_PATH: /usr/bin/soffice
+      REPORTFLOW_IDENTITY_AUTO_PROVISION: "true"
+      REPORTFLOW_DEV_AUTH_ENABLED: "true"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+
+  worker:
+    image: reportflow:dev
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    stop_grace_period: 40s
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["python", "-m", "reportflow.worker_server"]
+    expose:
+      - "9090"
+    environment:
+      REPORTFLOW_ENVIRONMENT: development
+      REPORTFLOW_DATABASE_URL: postgresql+asyncpg://reportflow:reportflow-dev-only@postgres:5432/reportflow
+      REPORTFLOW_REDIS_URL: redis://redis:6379/0
+      REPORTFLOW_S3_ENDPOINT_URL: http://minio:9000
+      REPORTFLOW_S3_BUCKET: reportflow
+      REPORTFLOW_S3_ACCESS_KEY_ID: reportflow
+      REPORTFLOW_S3_SECRET_ACCESS_KEY: reportflow-dev-only
+      REPORTFLOW_PDF_CONVERSION_ENABLED: "true"
+      REPORTFLOW_PDF_CONVERTER_PATH: /usr/bin/soffice
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, time; assert time.time() - os.stat('/tmp/reportflow-worker-ready').st_mtime < 45"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  reportflow-postgres:
+  reportflow-redis:
+  reportflow-minio:

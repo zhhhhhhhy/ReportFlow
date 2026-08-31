@@ -1,0 +1,18 @@
+-- One-time platform bootstrap. Set authentication outside this file via IAM,
+-- certificates, or Secret Manager; never commit role passwords.
+-- Run as a PostgreSQL administrator against a dedicated reportflow database.
+
+BEGIN;
+
+CREATE ROLE reportflow_migration LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE reportflow_runtime LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE reportflow_provisioner LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE reportflow_backup LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+
+ALTER DATABASE reportflow OWNER TO reportflow_migration;
+ALTER SCHEMA public OWNER TO reportflow_migration;
+
+REVOKE CREATE, TEMPORARY ON DATABASE reportflow FROM PUBLIC;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+
+COMMIT;

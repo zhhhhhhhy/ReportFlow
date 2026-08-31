@@ -1,0 +1,95 @@
+{
+  "dataset_version": "synthetic-complex-v1",
+  "dataset_kind": "synthetic-controlled",
+  "case_count": 24,
+  "gold_field_count": 128,
+  "scored_at": "2026-08-24T15:07:57.593441+00:00",
+  "review_packet_count": 12,
+  "reviewer_type": "subagent-proxy-not-human",
+  "methods": [
+    {
+      "method": "rules",
+      "case_count": 24,
+      "field_recall": 0.625,
+      "anchor_accuracy": 1.0,
+      "new_field_discovery_rate": 0.0,
+      "field_precision": 1.0,
+      "review_queue_rate": 0.15,
+      "average_planner_tool_calls": 0.0,
+      "average_model_calls": 0.0,
+      "failure_fallback_rate": 0.0,
+      "error_case_rate": 0.0,
+      "average_latency_seconds": 0.012276583333333334,
+      "trace_inconsistency_count": 0,
+      "counts": {
+        "gold_fields": 128,
+        "recalled_fields": 80,
+        "anchor_correct": 80,
+        "discovery_gold_fields": 48,
+        "discovery_recalled": 0,
+        "predictions": 80,
+        "review_queued": 12,
+        "fallback_cases": 0,
+        "error_cases": 0
+      }
+    },
+    {
+      "method": "one_shot_llm",
+      "case_count": 0,
+      "field_recall": 0.0,
+      "anchor_accuracy": 0.0,
+      "new_field_discovery_rate": 0.0,
+      "field_precision": 0.0,
+      "review_queue_rate": 0.0,
+      "average_planner_tool_calls": 0.0,
+      "average_model_calls": 0.0,
+      "failure_fallback_rate": 0.0,
+      "error_case_rate": 0.0,
+      "average_latency_seconds": 0.0,
+      "trace_inconsistency_count": 0,
+      "counts": {
+        "gold_fields": 0,
+        "recalled_fields": 0,
+        "anchor_correct": 0,
+        "discovery_gold_fields": 0,
+        "discovery_recalled": 0,
+        "predictions": 0,
+        "review_queued": 0,
+        "fallback_cases": 0,
+        "error_cases": 0
+      }
+    },
+    {
+      "method": "document_agent",
+      "case_count": 0,
+      "field_recall": 0.0,
+      "anchor_accuracy": 0.0,
+      "new_field_discovery_rate": 0.0,
+      "field_precision": 0.0,
+      "review_queue_rate": 0.0,
+      "average_planner_tool_calls": 0.0,
+      "average_model_calls": 0.0,
+      "failure_fallback_rate": 0.0,
+      "error_case_rate": 0.0,
+      "average_latency_seconds": 0.0,
+      "trace_inconsistency_count": 0,
+      "counts": {
+        "gold_fields": 0,
+        "recalled_fields": 0,
+        "anchor_correct": 0,
+        "discovery_gold_fields": 0,
+        "discovery_recalled": 0,
+        "predictions": 0,
+        "review_queued": 0,
+        "fallback_cases": 0,
+        "error_cases": 0
+      }
+    }
+  ],
+  "limitations": [
+    "All templates are generated and contain no customer data.",
+    "This benchmark does not substitute for anonymized real-business templates.",
+    "Primary metrics score parser-visible anchors only.",
+    "Subagent review is a proxy review, not a human gold annotation."
+  ]
+}

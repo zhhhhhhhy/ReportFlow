@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ReportFlow DOCX 报告填报">
+  <title>ReportFlow 报告填报</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">REPORTFLOW</p>
+      <h1>报告模板填报</h1>
+    </div>
+    <span id="connectionState" class="status-pill">未连接</span>
+  </header>
+
+  <main class="shell">
+    <section class="panel" aria-labelledby="authTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 0</p>
+          <h2 id="authTitle">连接身份</h2>
+        </div>
+        <p class="muted">凭证只保存在当前页面内存中。</p>
+      </div>
+      <div class="form-grid auth-grid">
+        <label>开发租户
+          <input id="tenant" type="text" value="demo-tenant" autocomplete="off" maxlength="36">
+        </label>
+        <label>Bearer Token（生产环境）
+          <input id="token" type="password" placeholder="可选，不会持久化" autocomplete="off">
+        </label>
+      </div>
+      <p class="hint">开发环境使用租户 Header；生产环境请填入 OIDC Bearer Token。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="templateTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 1</p>
+          <h2 id="templateTitle">上传模板</h2>
+        </div>
+      </div>
+      <form id="templateForm" class="inline-form">
+        <label class="file-picker">DOCX 模板
+          <input id="templateFile" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+        </label>
+        <button type="submit">上传并解析</button>
+      </form>
+      <p id="templateSummary" class="result muted">尚未上传模板。</p>
+    </section>
+
+    <section id="suggestionSection" class="panel hidden" aria-labelledby="suggestionTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 2</p>
+          <h2 id="suggestionTitle">确认字段</h2>
+        </div>
+        <button id="saveAnnotations" type="button">保存选中字段</button>
+      </div>
+      <p class="hint">规则建议只会生成候选；保存后才会进入生成 Schema。</p>
+      <div id="suggestionList" class="card-list"></div>
+    </section>
+
+    <section id="formSection" class="panel hidden" aria-labelledby="formTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 3</p>
+          <h2 id="formTitle">填写报告</h2>
+        </div>
+      </div>
+      <form id="dataForm" class="data-form"></form>
+      <div class="job-actions">
+        <button id="generateReport" type="button">提交生成任务</button>
+        <button id="cancelGeneration" class="danger-button hidden" type="button">取消任务</button>
+      </div>
+      <p id="jobSummary" class="result muted" aria-live="polite"></p>
+    </section>
+
+    <section id="artifactSection" class="panel hidden" aria-labelledby="artifactTitle">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STEP 4</p>
+          <h2 id="artifactTitle">下载产物</h2>
+        </div>
+      </div>
+      <p id="artifactSummary" class="result"></p>
+      <button id="downloadArtifact" type="button">下载 DOCX</button>
+    </section>
+
+    <div id="errorBox" class="error hidden" role="alert"></div>
+  </main>
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>

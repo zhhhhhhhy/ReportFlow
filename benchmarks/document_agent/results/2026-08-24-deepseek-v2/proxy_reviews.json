@@ -1,0 +1,288 @@
+{
+  "contract_version": "reportflow-blind-review-v1",
+  "reviewer": {
+    "kind": "ai_subagent_proxy",
+    "gold_access": false,
+    "method_access": false
+  },
+  "reviews": [
+    {
+      "review_id": "rev_123810dbf94798be",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_1407498eb0db9bee",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_35555e65711a8689",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "SUPPORTED_UNIQUE_TARGET"
+      ],
+      "supporting_block_uids": [
+        "blk_9ee69279950e"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_432d6c58807099e0",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_506a04828776bdfb",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_69aacbdcbfcea61e",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_89f84882a33c2f0e",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_b2c5e6f442b314b5",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "SUPPORTED_UNIQUE_TARGET"
+      ],
+      "supporting_block_uids": [
+        "blk_cae6cffe6de1"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_c082d62968d132d7",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_d3731a93b3f280e9",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_e4c9a021483cf182",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_ed6b62215340a9a9",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_f1f1135354cdae20",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": ""
+    },
+    {
+      "review_id": "rev_fa719a2d7f9230e2",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "unknown"
+      },
+      "evidence_sufficiency": "ambiguous",
+      "decision": "uncertain",
+      "reason_codes": [
+        "MULTIPLE_INLINE_FIELDS",
+        "REPLACE_MODE_AMBIGUOUS"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": ""
+    }
+  ]
+}

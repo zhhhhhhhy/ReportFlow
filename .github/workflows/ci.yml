@@ -1,0 +1,307 @@
+name: reportflow-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reportflow-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Verify wheel-only dependency hash locks
+        run: python scripts/refresh_dependency_hashes.py
+      - name: Install locked runtime and test dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements.lock -r requirements-test.lock -r requirements-build.lock
+          python -m pip install --no-build-isolation -e . --no-deps
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Compile sources and migrations
+        run: python -m compileall -q src tests migrations scripts
+      - name: Scan repository for literal secrets
+        run: python scripts/check_no_secrets.py
+      - name: Validate dependency and image supply-chain contract
+        run: python scripts/check_supply_chain.py
+      - name: Validate observability and alerting contract
+        run: python scripts/check_observability.py
+      - name: Build wheel and verify packaged entrypoints and UI assets
+        run: |
+          python -m pip wheel --no-deps --no-build-isolation -w /tmp/reportflow-wheel .
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          wheels = sorted(Path("/tmp/reportflow-wheel").glob("*.whl"))
+          assert wheels, "wheel was not built"
+          packaged_sources = {
+              "reportflow/api.py": (
+                  "_require_local_api_environment",
+                  'environment != "development"',
+                  "reportflow.api_server",
+              ),
+              "reportflow/api_server.py": (
+                  "proxy_headers=False",
+                  "limit_concurrency=settings.api_limit_concurrency",
+                  "h11_max_incomplete_event_size=settings.api_h11_max_incomplete_event_bytes",
+              ),
+              "reportflow/config.py": (
+                  "REPORTFLOW_API_ALLOWED_HOSTS",
+                  "REPORTFLOW_API_TEMP_SPOOL_BUDGET_BYTES",
+                  "REPORTFLOW_READINESS_TIMEOUT_SECONDS",
+                  "REPORTFLOW_S3_HEALTHCHECK_TIMEOUT_SECONDS",
+                  "REPORTFLOW_UPLOAD_SPOOL_BUDGET_BYTES",
+                  "REPORTFLOW_IMAGE_ASSET_CLEANUP_APPROVED",
+                  "REPORTFLOW_IDEMPOTENCY_KEY_STORAGE_MODE",
+                  "REPORTFLOW_IDEMPOTENCY_DUAL_WRITE_APPROVED",
+                  "REPORTFLOW_IDEMPOTENCY_DUAL_WRITE_APPROVAL_ID",
+                  "REPORTFLOW_IDEMPOTENCY_DUAL_WRITE_EXPIRES_AT",
+                  "DatabaseMigrationSettings",
+                  "REPORTFLOW_DATABASE_RUNTIME_ROLE",
+              ),
+              "reportflow/db.py": (
+                  'EXPECTED_SCHEMA_REVISION = "0011_idempotency_digest"',
+                  "RUNTIME_TABLE_PRIVILEGE_POLICY",
+                  "IDENTITY_PROVISIONER_TABLE_PRIVILEGE_POLICY",
+                  "apply_database_role_grants",
+                  "verify_identity_provisioner_database_privileges",
+                  "verify_runtime_database_privileges",
+                  "count_raw_idempotency_keys",
+              ),
+              "reportflow/idempotency.py": (
+                  "IDEMPOTENCY_DIGEST_DOMAIN",
+                  "validate_idempotency_key",
+                  "digest_idempotency_key",
+              ),
+              "reportflow/readiness.py": (
+                  "SingleFlightReadinessProbe",
+                  "asyncio.wait",
+                  "asyncio.shield",
+                  "ReadinessDependencyError",
+              ),
+              "reportflow/repositories.py": (
+                  "store_raw_idempotency_keys",
+                  "idempotency_key_digest",
+                  "raw_idempotency_write_expires_at",
+                  "IdempotencyMigrationWindowExpired",
+                  "async def cancel(",
+                  "job.canceled_at = now",
+                  'outbox.status = "canceled"',
+                  "async def claim_expired_artifacts(",
+                  "async def renew_artifact_cleanup_claim(",
+                  "Artifact.cleanup_claim_token == claim_token",
+                  "_template_version_lock_statement",
+                  ".with_for_update(of=TemplateVersion)",
+                  "Keep append-only audit tables write-only",
+              ),
+              "reportflow/artifact_cleanup.py": (
+                  "claim_expired_artifacts",
+                  "renew_artifact_cleanup_claim",
+                  "claim_token=claim_token",
+              ),
+              "reportflow/metrics.py": (
+                  "reportflow_idempotency_dual_write_deadline_seconds",
+                  "reportflow_idempotency_dual_write_rejections_total",
+                  "reportflow_api_dependency_ready",
+                  "reportflow_api_readiness_checks_total",
+              ),
+              "reportflow/storage.py": (
+                  "healthcheck_client",
+                  'retries={"total_max_attempts": 1, "mode": "standard"}',
+              ),
+              "reportflow/production_api.py": (
+                  'generation-jobs/{job_id}/cancel',
+                  "IDEMPOTENCY_MIGRATION_WINDOW_EXPIRED",
+                  "IDEMPOTENCY_DUAL_WRITE_DEADLINE",
+                  "SingleFlightReadinessProbe",
+                  "API_DEPENDENCY_READY",
+                  "ReadinessProbeTimeout",
+                  "request: Request",
+                  'await require_role_or_403(request, user, "member")',
+                  "normalized_request_host",
+                  "spool_multipart_body",
+                  "UPLOAD_CAPACITY_EXCEEDED",
+                  "Strict-Transport-Security",
+              ),
+              "reportflow/generation_worker.py": (
+                  "_classify_lease_loss",
+                  "generation job cancellation fenced active worker",
+              ),
+              "reportflow/web/app.js": (
+                  '/api/v1/generation-jobs/${state.jobId}/cancel',
+              ),
+          }
+          with ZipFile(wheels[-1]) as archive:
+              names = set(archive.namelist())
+              for name in (
+                  "reportflow/api_server.py",
+                  "reportflow/artifact_cleanup.py",
+                  "reportflow/production_api.py",
+                  "reportflow/storage.py",
+                  "reportflow/worker_server.py",
+                  "reportflow/logging_config.py",
+                  "reportflow/isolated_renderer.py",
+                  "reportflow/idempotency.py",
+                  "reportflow/readiness.py",
+                  "reportflow/process_limits.py",
+                  "reportflow/web/index.html",
+                  "reportflow/web/app.js",
+                  "reportflow/web/styles.css",
+              ):
+                  assert name in names, name
+              for name, markers in packaged_sources.items():
+                  source = archive.read(name).decode("utf-8")
+                  for marker in markers:
+                      assert marker in source, f"{name}: {marker}"
+          print("WHEEL_BEHAVIOR_CONTRACT_OK")
+          PY
+      - name: Validate migration graph, upgrade, and rollback SQL
+        run: |
+          python - <<'PY'
+          from alembic.config import Config
+          from alembic.script import ScriptDirectory
+          from reportflow.db import EXPECTED_SCHEMA_REVISION
+
+          heads = ScriptDirectory.from_config(Config("alembic.ini")).get_heads()
+          assert heads == [EXPECTED_SCHEMA_REVISION], (heads, EXPECTED_SCHEMA_REVISION)
+          print("ALEMBIC_HEAD_MATCHES_APPLICATION")
+          PY
+          python -m alembic upgrade head --sql > /tmp/reportflow-upgrade.sql
+          python -m alembic downgrade --sql 0011_idempotency_digest:base > /tmp/reportflow-downgrade.sql
+          grep -q "ALTER TABLE artifacts ADD COLUMN deleted_at" /tmp/reportflow-upgrade.sql
+          grep -q "ALTER TABLE template_versions ADD COLUMN archived_at" /tmp/reportflow-upgrade.sql
+          grep -q "DROP COLUMN deleted_at" /tmp/reportflow-downgrade.sql
+          grep -q "DROP COLUMN archived_at" /tmp/reportflow-downgrade.sql
+          grep -q "ck_generation_job_status" /tmp/reportflow-upgrade.sql
+          grep -q "CREATE TABLE image_assets" /tmp/reportflow-upgrade.sql
+          grep -q "CREATE TABLE generation_job_image_assets" /tmp/reportflow-upgrade.sql
+          grep -q "ck_template_archive_timestamp" /tmp/reportflow-upgrade.sql
+          grep -q "ck_generation_job_status" /tmp/reportflow-downgrade.sql
+          grep -q "DROP TABLE generation_job_image_assets" /tmp/reportflow-downgrade.sql
+          grep -q "DROP TABLE image_assets" /tmp/reportflow-downgrade.sql
+          grep -q "CREATE TABLE security_events" /tmp/reportflow-upgrade.sql
+          grep -q "DROP TABLE security_events" /tmp/reportflow-downgrade.sql
+          grep -q "ADD COLUMN lease_token" /tmp/reportflow-upgrade.sql
+          grep -q "DROP COLUMN lease_token" /tmp/reportflow-downgrade.sql
+          grep -q "ADD COLUMN canceled_at" /tmp/reportflow-upgrade.sql
+          grep -q "DROP COLUMN canceled_at" /tmp/reportflow-downgrade.sql
+          grep -q "ck_generation_job_cancel_timestamp" /tmp/reportflow-upgrade.sql
+          grep -q "ck_generation_job_cancel_timestamp" /tmp/reportflow-downgrade.sql
+          grep -q "published.*canceled" /tmp/reportflow-upgrade.sql
+          grep -q "ADD COLUMN cleanup_claimed_at" /tmp/reportflow-upgrade.sql
+          grep -q "ADD COLUMN cleanup_claim_token" /tmp/reportflow-upgrade.sql
+          grep -q "ix_artifacts_cleanup_claim" /tmp/reportflow-upgrade.sql
+          grep -q "ix_image_assets_cleanup_claim" /tmp/reportflow-upgrade.sql
+          grep -q "DROP COLUMN cleanup_claimed_at" /tmp/reportflow-downgrade.sql
+          grep -q "DROP COLUMN cleanup_claim_token" /tmp/reportflow-downgrade.sql
+          grep -q "ADD COLUMN idempotency_key_digest" /tmp/reportflow-upgrade.sql
+          grep -q "ux_generation_tenant_idempotency_digest" /tmp/reportflow-upgrade.sql
+          grep -q "DROP COLUMN idempotency_key_digest" /tmp/reportflow-downgrade.sql
+          grep -q "ux_generation_tenant_idempotency_digest" /tmp/reportflow-downgrade.sql
+      - name: Validate deployment YAML
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import yaml
+
+          class UniqueLoader(yaml.SafeLoader):
+              pass
+
+          def construct_mapping(loader, node, deep=False):
+              mapping = {}
+              for key_node, value_node in node.value:
+                  key = loader.construct_object(key_node, deep=deep)
+                  if key in mapping:
+                      raise ValueError(f"duplicate YAML key: {key}")
+                  mapping[key] = loader.construct_object(value_node, deep=deep)
+              return mapping
+
+          UniqueLoader.add_constructor(
+              yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, construct_mapping
+          )
+          for path in sorted(Path("deploy").rglob("*.yaml")):
+              documents = list(yaml.load_all(path.read_text(), Loader=UniqueLoader))
+              assert documents and all(isinstance(item, dict) for item in documents), path
+          PY
+      - name: Validate Compose configuration
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+      - name: Build shared staging image
+        run: docker compose build api
+      - name: Scan the exact staging image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: reportflow:dev
+          format: table
+          vuln-type: os,library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+          timeout: 10m0s
+      - name: Generate CycloneDX SBOM from the scanned image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: reportflow:dev
+          format: cyclonedx
+          output: reportflow-sbom.cdx.json
+          scanners: vuln
+          skip-setup-trivy: true
+          timeout: 10m0s
+      - name: Validate SBOM and record the local image identity
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          sbom = json.loads(Path("reportflow-sbom.cdx.json").read_text(encoding="utf-8"))
+          assert sbom.get("bomFormat") == "CycloneDX"
+          assert isinstance(sbom.get("components"), list) and sbom["components"]
+          print("CYCLONEDX_SBOM_OK")
+          PY
+          docker image inspect --format '{{.Id}}' reportflow:dev > reportflow-image-id.txt
+          grep -q '^sha256:[0-9a-f]\{64\}$' reportflow-image-id.txt
+      - name: Retain image supply-chain evidence
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: reportflow-image-evidence-${{ github.sha }}
+          path: |
+            reportflow-sbom.cdx.json
+            reportflow-image-id.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Start staging from the scanned image
+        run: |
+          docker compose up -d
+          timeout 180 bash -c 'until curl -fsS http://127.0.0.1:8000/health/ready; do sleep 3; done'
+          docker compose exec -T api python scripts/production_preflight.py --require-schema --json
+      - name: Run bounded API pressure probe
+        run: python scripts/pressure_probe.py --base-url http://127.0.0.1:8000 --path /health/live --requests 100 --concurrency 10 --max-p95-ms 2000
+      - name: Run HTTP staging smoke test
+        run: python scripts/staging_smoke.py --poll-timeout 120
+      - name: Run staging dependency fault drill
+        run: python scripts/staging_fault_drill.py --recovery-timeout 120
+      - name: Collect staging logs
+        if: always()
+        run: docker compose logs --no-color
+      - name: Tear down staging
+        if: always()
+        run: docker compose down -v

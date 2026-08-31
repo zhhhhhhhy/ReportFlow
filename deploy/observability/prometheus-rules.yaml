@@ -1,0 +1,274 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: reportflow-alerts
+  labels:
+    app.kubernetes.io/name: reportflow
+spec:
+  groups:
+    - name: reportflow.availability
+      rules:
+        - alert: ReportFlowApiMetricsMissing
+          expr: absent(reportflow_process_info{component="api"}) == 1
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: No ReportFlow API metrics are being scraped
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowApiHigh5xxRate
+          expr: |
+            (
+              sum(rate(reportflow_http_requests_total{status=~"5.."}[5m]))
+              /
+              clamp_min(sum(rate(reportflow_http_requests_total[5m])), 0.001)
+            ) > 0.05
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow API 5xx rate is above 5%
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowApiDependenciesUnavailable
+          expr: max by (component) (reportflow_api_dependency_ready) == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: All ReportFlow API replicas report a required dependency unavailable
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowApiP95LatencyHigh
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(reportflow_http_request_duration_seconds_bucket[5m]))
+            ) > 2
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow API p95 latency is above 2 seconds
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowRateLimitSourceSaturation
+          expr: increase(reportflow_rate_limit_rejections_total{reason="source"}[10m]) > 50
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow source rate-limit guard is rejecting traffic
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowHttpBoundarySaturation
+          expr: increase(reportflow_http_boundary_rejections_total{reason=~"upload_capacity|body_timeout"}[10m]) > 5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow HTTP upload boundary is saturated or timing out
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowInvalidHostFlood
+          expr: increase(reportflow_http_boundary_rejections_total{reason="invalid_host"}[10m]) > 50
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow is rejecting a sustained stream of untrusted Host headers
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowIdentityProviderUnavailable
+          expr: increase(reportflow_authentication_failures_total{reason="identity_provider_unavailable"}[5m]) > 5
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow cannot reach or validate the configured OIDC JWKS
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowLlmCircuitFallbacks
+          expr: increase(reportflow_llm_refiner_requests_total{outcome="fallback_circuit"}[10m]) > 5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow DeepSeek refinement circuit is repeatedly bypassing requests
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowIdempotencyDualWriteWindowExpiring
+          expr: |
+            (
+              reportflow_idempotency_dual_write_deadline_seconds > 0
+              and (reportflow_idempotency_dual_write_deadline_seconds - time()) > 0
+              and (reportflow_idempotency_dual_write_deadline_seconds - time()) < 3600
+            )
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow idempotency dual-write approval expires within one hour
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowIdempotencyDualWriteWindowExpired
+          expr: |
+            (
+              reportflow_idempotency_dual_write_deadline_seconds > 0
+              and (reportflow_idempotency_dual_write_deadline_seconds - time()) <= 0
+            )
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow idempotency dual-write approval has expired
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+    - name: reportflow.jobs
+      rules:
+        - alert: ReportFlowWorkerMetricsMissing
+          expr: absent(reportflow_process_info{component="worker"}) == 1
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: No ReportFlow Worker metrics are being scraped
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowWorkerDependenciesUnavailable
+          expr: reportflow_worker_dependency_ready == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow Worker dependencies have been unavailable for 5 minutes
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationQueueBacklog
+          expr: reportflow_generation_queue_depth > 100
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow generation consumer-group lag is above 100
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationPendingHigh
+          expr: reportflow_generation_queue_pending > 20
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 20 ReportFlow messages remain pending
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationOldestJobStale
+          expr: reportflow_generation_oldest_active_age_seconds > 900
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: Oldest active ReportFlow job is more than 15 minutes old
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowDeadLetterPresent
+          expr: reportflow_generation_dead_letter_depth > 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow dead-letter stream contains messages
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowOutboxStuck
+          expr: reportflow_outbox_pending > 0
+          for: 10m
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow outbox events remain unpublished
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationFinalFailure
+          expr: increase(reportflow_generation_jobs_total{outcome="failed_final"}[15m]) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow generated at least one terminal failure
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationLeaseLost
+          expr: increase(reportflow_generation_lease_events_total{outcome="lost"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: A stale ReportFlow Worker was fenced after losing its job lease
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowDocumentRenderTimeout
+          expr: increase(reportflow_document_render_total{outcome="timeout"}[15m]) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: A ReportFlow document render exceeded its hard deadline
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowGenerationCapacityRejectionsHigh
+          expr: increase(reportflow_generation_capacity_rejections_total[10m]) > 10
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow rejected more than 10 generation requests for capacity
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowArtifactDownloadCapacityRejected
+          expr: increase(reportflow_artifact_downloads_total{outcome="capacity_rejected"}[10m]) > 5
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: ReportFlow artifact download spool capacity is saturated
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowArtifactDownloadIntegrityFailure
+          expr: increase(reportflow_artifact_downloads_total{outcome="integrity_failed"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow rejected a corrupted artifact before download
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+    - name: reportflow.integrity
+      rules:
+        - alert: ReportFlowAuditWriteFailure
+          expr: increase(reportflow_audit_write_failures_total[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow audit persistence failed
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowSecurityEventWriteFailure
+          expr: increase(reportflow_security_event_write_failures_total[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow security-event persistence failed
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowArtifactRollbackFailure
+          expr: increase(reportflow_artifact_write_rollback_total{outcome="failed"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow failed to remove an uncommitted object
+            runbook: docs/OPERATIONS_RUNBOOK.md#告警处置
+        - alert: ReportFlowArtifactCleanupFailure
+          expr: increase(reportflow_artifact_cleanup_total{outcome=~"claim_renewal_failed|claim_release_failed|object_delete_failed|metadata_update_failed"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow artifact retention cleanup failed
+            runbook: docs/OPERATIONS_RUNBOOK.md
+        - alert: ReportFlowRetentionCleanupLeaseFailure
+          expr: increase(reportflow_artifact_cleanup_total{outcome=~"lease_error|lease_release_failed"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow retention cleanup Redis lease failed
+            runbook: docs/OPERATIONS_RUNBOOK.md
+        - alert: ReportFlowRetentionCleanupClaimLost
+          expr: |
+            (
+              increase(reportflow_artifact_cleanup_total{outcome="claim_lost"}[10m])
+              +
+              increase(reportflow_image_asset_cleanup_total{outcome="claim_lost"}[10m])
+            ) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: A ReportFlow retention cleaner lost its database claim
+            runbook: docs/OPERATIONS_RUNBOOK.md
+        - alert: ReportFlowImageAssetCleanupFailure
+          expr: increase(reportflow_image_asset_cleanup_total{outcome=~"claim_renewal_failed|claim_release_failed|object_delete_failed|metadata_update_failed"}[10m]) > 0
+          labels:
+            severity: critical
+          annotations:
+            summary: ReportFlow image asset retention cleanup failed
+            runbook: docs/OPERATIONS_RUNBOOK.md

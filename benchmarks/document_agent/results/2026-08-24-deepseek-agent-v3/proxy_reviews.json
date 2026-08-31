@@ -1,0 +1,884 @@
+{
+  "contract_version": "reportflow-blind-review-v1",
+  "reviewer": {
+    "kind": "ai_subagent_proxy",
+    "gold_access": false,
+    "method_access": false
+  },
+  "reviews": [
+    {
+      "review_id": "rev_09524ce189b7abe2",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_68894e19b7a6"
+      ],
+      "notes": "目标块直接包含“执行标准”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_123810dbf94798be",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": "目标块直接包含“项目名称”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_1407498eb0db9bee",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": "目标块直接包含“委托单位”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_17c0d35e5c46751f",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ccd72c20e43a"
+      ],
+      "notes": "目标块直接包含“复核意见”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_1ee16c792d94733d",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_211865afbe5a"
+      ],
+      "notes": "目标块直接包含“风险等级”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_2755667769791eb2",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_dbd31274a5fd"
+      ],
+      "notes": "目标块直接包含“复核意见”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_2cb2401ca10df39a",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_4eec70532c5c"
+      ],
+      "notes": "目标块直接包含“采样频次”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_31ce351025dbc552",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_59eeccc8874f"
+      ],
+      "notes": "目标块直接包含“审核人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_432d6c58807099e0",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": "目标块直接包含“公司名称”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_4bfb14f350011f1c",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_362610c138ed"
+      ],
+      "notes": "目标块直接包含“负责人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_506a04828776bdfb",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": "目标块直接包含“报告编号”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_54e2a5494752fa35",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3599ca11f7de"
+      ],
+      "notes": "目标块直接包含“审核人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_593e9523ab98e1c6",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_34d6359081ab"
+      ],
+      "notes": "目标块直接包含“负责人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_5b89157955618d07",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_0bc14bf8df28"
+      ],
+      "notes": "目标块直接包含“负责人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_5bb6563420ce3ec5",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_466f170865a8"
+      ],
+      "notes": "目标块直接包含“执行标准”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_69aacbdcbfcea61e",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": "目标块直接包含“报告日期”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_89f84882a33c2f0e",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": "目标块直接包含“规格型号”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_a3aaf0670ccfae80",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_cae6cffe6de1"
+      ],
+      "notes": "目标块直接包含“有效期限”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_a8ab1ee42fb9c0ef",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_f1a3cb135333"
+      ],
+      "notes": "目标块直接包含“批准人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_b50d248c3911888e",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_5494785526ae"
+      ],
+      "notes": "目标块直接包含“有效期限”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_be56755b31d99e9a",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_cce628de98ec"
+      ],
+      "notes": "目标块直接包含“风险等级”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_c082d62968d132d7",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": "目标块直接包含“数量”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_c3082eed73549d96",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_c6c7ad240e6e"
+      ],
+      "notes": "目标块直接包含“采样频次”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_c51a6ee2fab109db",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_280a617513d9"
+      ],
+      "notes": "目标块直接包含“执行标准”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_cac72a9d9f441cc4",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3be540a865d1"
+      ],
+      "notes": "目标块直接包含“批准人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_d3731a93b3f280e9",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3c7d8822c8eb"
+      ],
+      "notes": "目标块直接包含“检验日期”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_dd7e29973889b748",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_3571fe203fa7"
+      ],
+      "notes": "目标块直接包含“负责人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_e4c9a021483cf182",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_28a241ccd19f"
+      ],
+      "notes": "目标块直接包含“联系电话”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_e55b0d73b6b674a5",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_4b5105282e71"
+      ],
+      "notes": "目标块直接包含“审核人”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_e63f7e2f71d9ce22",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_fd0906df7b4a"
+      ],
+      "notes": "目标块直接包含“有效期限”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_e825df7e13797886",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_04b81588fa01"
+      ],
+      "notes": "目标块直接包含“有效期限”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_ed6b62215340a9a9",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": "目标块直接包含“样品名称”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_f1f1135354cdae20",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ff34033a51c9"
+      ],
+      "notes": "目标块直接包含“样品编号”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_f2568d5fb6ecf3d0",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_90be9b0b12c6"
+      ],
+      "notes": "目标块直接包含“风险等级”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_f5f3e42d09c0d7b1",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_23019ccfd2d9"
+      ],
+      "notes": "目标块直接包含“采样频次”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_fa719a2d7f9230e2",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_ccaf5e12cf64"
+      ],
+      "notes": "目标块直接包含“检测日期”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_fc681b3ba0847060",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_026db4bc5ea7"
+      ],
+      "notes": "目标块直接包含“风险等级”标签及非空值，锚点明确且证据完整。"
+    },
+    {
+      "review_id": "rev_fef73b2e60ffa488",
+      "checks": {
+        "fillable_field": "pass",
+        "semantic_label": "pass",
+        "anchor_identity": "pass",
+        "field_type": "pass",
+        "replace_mode": "pass"
+      },
+      "evidence_sufficiency": "sufficient",
+      "decision": "accept",
+      "reason_codes": [
+        "direct_label_value_match",
+        "target_identity_match",
+        "field_type_compatible",
+        "replace_mode_supported",
+        "packet_complete"
+      ],
+      "supporting_block_uids": [
+        "blk_9ee69279950e"
+      ],
+      "notes": "目标块直接包含“采样频次”标签及非空值，锚点明确且证据完整。"
+    }
+  ]
+}

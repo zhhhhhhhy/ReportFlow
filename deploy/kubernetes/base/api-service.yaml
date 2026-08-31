@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: reportflow-api
+  labels:
+    app.kubernetes.io/name: reportflow
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    app.kubernetes.io/name: reportflow
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+  type: ClusterIP

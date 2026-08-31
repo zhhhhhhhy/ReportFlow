@@ -1,0 +1,1379 @@
+{
+  "dataset_version": "synthetic-complex-v1",
+  "dataset_kind": "synthetic-controlled",
+  "created_at": "2026-08-24T15:07:26.720346+00:00",
+  "case_count": 24,
+  "gold_field_count": 128,
+  "limitations": [
+    "All templates are generated and contain no customer data.",
+    "This benchmark does not substitute for anonymized real-business templates.",
+    "Primary metrics score parser-visible anchors only.",
+    "Subagent review is a proxy review, not a human gold annotation."
+  ],
+  "cases": [
+    {
+      "case_id": "C01-01-paragraph",
+      "layout": "paragraph",
+      "tags": [
+        "paragraphs",
+        "mixed-runs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C01-01-paragraph.docx",
+      "docx_sha256": "1858062bfa06bafca7f4d422b04c8aa1a8b402ed923a79181e29203433d2fa8f",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_1eb9b31598db",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_a1819f05d4bb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "p_005",
+          "target_block_uid": "blk_2c45cd8a9ed8",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_0bc14bf8df28",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_026db4bc5ea7",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C01-02-paragraph",
+      "layout": "paragraph",
+      "tags": [
+        "paragraphs",
+        "mixed-runs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C01-02-paragraph.docx",
+      "docx_sha256": "8da03ba8709d26510be4c80fe6f3b8e0a4db10b3a3db43a724fda5aa32a784ec",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_b084d173bb91",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_63e43a036d8c",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "p_005",
+          "target_block_uid": "blk_48ad03ead3c3",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_4b5105282e71",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_68894e19b7a6",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C01-03-paragraph",
+      "layout": "paragraph",
+      "tags": [
+        "paragraphs",
+        "mixed-runs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C01-03-paragraph.docx",
+      "docx_sha256": "fc4a97b341f585101ddb7d6618d8a0779181bfda94aee828071d0598a750c0d9",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_798cbd053251",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_15348e2051b9",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "p_005",
+          "target_block_uid": "blk_619a4f90fdf5",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_3bff5d7006c1",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_4183bec1d64c",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C01-04-paragraph",
+      "layout": "paragraph",
+      "tags": [
+        "paragraphs",
+        "mixed-runs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C01-04-paragraph.docx",
+      "docx_sha256": "ef0e9860c893bb923155fa20331c6494685ae58da6e0eb5d9fa44228bd9dda19",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_c3f300c56385",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_2d96248e0857",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "p_005",
+          "target_block_uid": "blk_211bff3934de",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_c6c7ad240e6e",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_5494785526ae",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C02-01-table",
+      "layout": "table",
+      "tags": [
+        "tables",
+        "cell-anchors",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C02-01-table.docx",
+      "docx_sha256": "bfd270f9e4875146cbe8bb885d64b23713ed53cd9df5712f05a3e2efeefe34ab",
+      "block_count": 15,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c2",
+          "target_block_uid": "blk_213b061f7fd4",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c2",
+          "target_block_uid": "blk_87fb72e98cab",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c2",
+          "target_block_uid": "blk_b0e2f5299dd6",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "t_001_r5_c2",
+          "target_block_uid": "blk_362610c138ed",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "t_001_r6_c2",
+          "target_block_uid": "blk_211865afbe5a",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C02-02-table",
+      "layout": "table",
+      "tags": [
+        "tables",
+        "cell-anchors",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C02-02-table.docx",
+      "docx_sha256": "d706ba4c66180a2dbb39370d3faf43b0b3bafe21585588bef8e52e162dd583e8",
+      "block_count": 15,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c2",
+          "target_block_uid": "blk_a33ad14c1f55",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c2",
+          "target_block_uid": "blk_a6c6b110ca47",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c2",
+          "target_block_uid": "blk_28f34e2c228d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "t_001_r5_c2",
+          "target_block_uid": "blk_59eeccc8874f",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "t_001_r6_c2",
+          "target_block_uid": "blk_280a617513d9",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C02-03-table",
+      "layout": "table",
+      "tags": [
+        "tables",
+        "cell-anchors",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C02-03-table.docx",
+      "docx_sha256": "252924088396ab667b00712f5c1f4a71cc58e8b760c2998566aafc972125b05f",
+      "block_count": 15,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c2",
+          "target_block_uid": "blk_e2c0027eb179",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "t_001_r3_c2",
+          "target_block_uid": "blk_350bc53b5b30",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "t_001_r4_c2",
+          "target_block_uid": "blk_d61f01ffa736",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "t_001_r5_c2",
+          "target_block_uid": "blk_f1a3cb135333",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "t_001_r6_c2",
+          "target_block_uid": "blk_ccd72c20e43a",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C02-04-table",
+      "layout": "table",
+      "tags": [
+        "tables",
+        "cell-anchors",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C02-04-table.docx",
+      "docx_sha256": "0dd92dfce92835d6ee44201fb309f3db2f139272d6f6c5c0d7894fa0494a6cb2",
+      "block_count": 15,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c2",
+          "target_block_uid": "blk_0729fb071dcc",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c2",
+          "target_block_uid": "blk_96df8095cda2",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c2",
+          "target_block_uid": "blk_a1827e976e6d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "t_001_r5_c2",
+          "target_block_uid": "blk_4eec70532c5c",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "t_001_r6_c2",
+          "target_block_uid": "blk_fd0906df7b4a",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C03-01-multisection",
+      "layout": "multisection",
+      "tags": [
+        "multi-section",
+        "page-break",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C03-01-multisection.docx",
+      "docx_sha256": "e6cff74158613cd45762ee578abc9f0158b6752bc0e6fc2d25606779e5c7f4b3",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_6fc177550b0a",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_af79015a70b7",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_43e5fd393a40",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_3571fe203fa7",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "p_008",
+          "target_block_uid": "blk_cce628de98ec",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C03-02-multisection",
+      "layout": "multisection",
+      "tags": [
+        "multi-section",
+        "page-break",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C03-02-multisection.docx",
+      "docx_sha256": "ac16152b25cde322799121717c65ea591e5cc65a5263f738ed5ebe1850f1a89b",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_e862c3448234",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_82dc15b34f08",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_a94e4558416c",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_3599ca11f7de",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "p_008",
+          "target_block_uid": "blk_466f170865a8",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C03-03-multisection",
+      "layout": "multisection",
+      "tags": [
+        "multi-section",
+        "page-break",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C03-03-multisection.docx",
+      "docx_sha256": "a638e32d1be51f88b1529701b4781f96974b77ca7ae5a018a93ae8b882cd0148",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3dc09710f2d6",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_92ee6e6a79d7",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_5a6bd2f8bd8e",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_3be540a865d1",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "p_008",
+          "target_block_uid": "blk_dbd31274a5fd",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C03-04-multisection",
+      "layout": "multisection",
+      "tags": [
+        "multi-section",
+        "page-break",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C03-04-multisection.docx",
+      "docx_sha256": "5b9c6a980aec15b3973b6431cbc7d9cae57e49d52e8d9e4a7ccc4a2ea02ae471",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_dd2f501eee31",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_dd9c32c571be",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_3378f0ac2261",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_9ee69279950e",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "p_008",
+          "target_block_uid": "blk_cae6cffe6de1",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C04-01-image",
+      "layout": "image",
+      "tags": [
+        "images",
+        "paragraphs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C04-01-image.docx",
+      "docx_sha256": "79b15311043195796c0d85b34f16438a0883d99cc512cc08d57f1286a60ddbe7",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_79e228026df2",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_16f08243ae7f",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_be714d980b22",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "现场照片",
+          "field_key": "image_f0e108bb",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_706930e2b89d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_34d6359081ab",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_90be9b0b12c6",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C04-02-image",
+      "layout": "image",
+      "tags": [
+        "images",
+        "paragraphs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C04-02-image.docx",
+      "docx_sha256": "2c1f9a5c3c2c9d53fe7420956c8cc29467220a8c2d6cac462e85024f825bc904",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_57a544e7da97",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_db60c863e267",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_6a03a665fa3f",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "现场照片",
+          "field_key": "image_f0e108bb",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_706930e2b89d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_165859e78615",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_f0a8a12fa7e7",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C04-03-image",
+      "layout": "image",
+      "tags": [
+        "images",
+        "paragraphs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C04-03-image.docx",
+      "docx_sha256": "716d560f5322aaff67addc61d097f38a9d9dde992e7b8420441b437a386c9b09",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_64592abf2efb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_8abdcbfc0c57",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_f004ed2c5a30",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "现场照片",
+          "field_key": "image_f0e108bb",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_706930e2b89d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_f0c67432118a",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_abaf86b91fe4",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C04-04-image",
+      "layout": "image",
+      "tags": [
+        "images",
+        "paragraphs",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C04-04-image.docx",
+      "docx_sha256": "6da564fb387288a7a45a4ee9b39df42349a4b5374c4c7935ecd06ff4b9e8644b",
+      "block_count": 8,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_cb776f24cc60",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_85314ec9be7d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_9d3ac851be38",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "现场照片",
+          "field_key": "image_f0e108bb",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_706930e2b89d",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "p_006",
+          "target_block_uid": "blk_23019ccfd2d9",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "p_007",
+          "target_block_uid": "blk_04b81588fa01",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C05-01-dense",
+      "layout": "dense",
+      "tags": [
+        "dense-inline",
+        "multi-field-anchor",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C05-01-dense.docx",
+      "docx_sha256": "76fea901fe5ae80b237eab16ed78ad83de594716e21b232471d37333409c1e14",
+      "block_count": 3,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_28a241ccd19f",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_28a241ccd19f",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_28a241ccd19f",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_28a241ccd19f",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_28a241ccd19f",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C05-02-dense",
+      "layout": "dense",
+      "tags": [
+        "dense-inline",
+        "multi-field-anchor",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C05-02-dense.docx",
+      "docx_sha256": "0112e72ec3b10ed83742bd3e827f5f58c8dead637f00c201fe388c238b826556",
+      "block_count": 3,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ccaf5e12cf64",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ccaf5e12cf64",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ccaf5e12cf64",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ccaf5e12cf64",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ccaf5e12cf64",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C05-03-dense",
+      "layout": "dense",
+      "tags": [
+        "dense-inline",
+        "multi-field-anchor",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C05-03-dense.docx",
+      "docx_sha256": "ad8f0440e07e41e558ab03d198d84b3b6695ce55ca04029f9e87d2a480db97b1",
+      "block_count": 3,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ff34033a51c9",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ff34033a51c9",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ff34033a51c9",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ff34033a51c9",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_ff34033a51c9",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C05-04-dense",
+      "layout": "dense",
+      "tags": [
+        "dense-inline",
+        "multi-field-anchor",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C05-04-dense.docx",
+      "docx_sha256": "ba4983223867dd2b53947846df31c54e43c4fdc89dc31d68f5bda2997e6d5a01",
+      "block_count": 3,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3c7d8822c8eb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3c7d8822c8eb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3c7d8822c8eb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3c7d8822c8eb",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "p_002",
+          "target_block_uid": "blk_3c7d8822c8eb",
+          "rule_recalled": false
+        }
+      ]
+    },
+    {
+      "case_id": "C06-01-mixed",
+      "layout": "mixed",
+      "tags": [
+        "mixed-layout",
+        "tables",
+        "images",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C06-01-mixed.docx",
+      "docx_sha256": "d7df10a1a21677dcfe793070e3baa2e5765b930290fc7e63ec759bea2619fc96",
+      "block_count": 18,
+      "gold_fields": [
+        {
+          "field_label": "公司名称",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c3",
+          "target_block_uid": "blk_eb8822473da2",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告日期",
+          "field_key": "report_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c3",
+          "target_block_uid": "blk_d161caec2f03",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "联系电话",
+          "field_key": "contact_phone",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c3",
+          "target_block_uid": "blk_5856182df660",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "负责人",
+          "field_key": "field_974d383f",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_8c23bc4eb746",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "风险等级",
+          "field_key": "field_a90f1e55",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_cf2ffde83f2e",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "报告图片",
+          "field_key": "image_02ff0175",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_099ea3401592",
+          "rule_recalled": true
+        }
+      ]
+    },
+    {
+      "case_id": "C06-02-mixed",
+      "layout": "mixed",
+      "tags": [
+        "mixed-layout",
+        "tables",
+        "images",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C06-02-mixed.docx",
+      "docx_sha256": "8bce9df904933480e3f046789ba9711f92efc93f273e1ad651449d42f9add4d6",
+      "block_count": 18,
+      "gold_fields": [
+        {
+          "field_label": "项目名称",
+          "field_key": "project_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c3",
+          "target_block_uid": "blk_54ce9b725feb",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检测日期",
+          "field_key": "test_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c3",
+          "target_block_uid": "blk_36841a56e145",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "报告编号",
+          "field_key": "report_no",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c3",
+          "target_block_uid": "blk_93a5e1c072f7",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "审核人",
+          "field_key": "field_15c18de6",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_f3287f6b6a33",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "执行标准",
+          "field_key": "field_16a40227",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_b8ea80cbe9c6",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "报告图片",
+          "field_key": "image_02ff0175",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_099ea3401592",
+          "rule_recalled": true
+        }
+      ]
+    },
+    {
+      "case_id": "C06-03-mixed",
+      "layout": "mixed",
+      "tags": [
+        "mixed-layout",
+        "tables",
+        "images",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C06-03-mixed.docx",
+      "docx_sha256": "2e26f04955f59aa7260daba412d6bc0f327cf4f54d64377220c2c9053de9ec95",
+      "block_count": 18,
+      "gold_fields": [
+        {
+          "field_label": "样品名称",
+          "field_key": "sample_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c3",
+          "target_block_uid": "blk_47c143193edf",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "样品编号",
+          "field_key": "sample_no",
+          "field_type": "text",
+          "target_block_id": "t_001_r3_c3",
+          "target_block_uid": "blk_a73c7bc87b96",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "数量",
+          "field_key": "quantity",
+          "field_type": "number",
+          "target_block_id": "t_001_r4_c3",
+          "target_block_uid": "blk_1b7867ea0321",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "批准人",
+          "field_key": "field_c49f89fa",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_70dd080beeeb",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "复核意见",
+          "field_key": "field_90761844",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_15f82ea00c0c",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "报告图片",
+          "field_key": "image_02ff0175",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_099ea3401592",
+          "rule_recalled": true
+        }
+      ]
+    },
+    {
+      "case_id": "C06-04-mixed",
+      "layout": "mixed",
+      "tags": [
+        "mixed-layout",
+        "tables",
+        "images",
+        "semantic-fields"
+      ],
+      "docx_path": "fixtures/C06-04-mixed.docx",
+      "docx_sha256": "4671d422509ef7f6e667997c1e6915c7562540ab69a758610812e7f7f2bb37b6",
+      "block_count": 18,
+      "gold_fields": [
+        {
+          "field_label": "委托单位",
+          "field_key": "company_name",
+          "field_type": "text",
+          "target_block_id": "t_001_r2_c3",
+          "target_block_uid": "blk_26d45b1ce6b9",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "检验日期",
+          "field_key": "inspection_date",
+          "field_type": "date",
+          "target_block_id": "t_001_r3_c3",
+          "target_block_uid": "blk_135506decb0b",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "规格型号",
+          "field_key": "model",
+          "field_type": "text",
+          "target_block_id": "t_001_r4_c3",
+          "target_block_uid": "blk_19472c09ae71",
+          "rule_recalled": true
+        },
+        {
+          "field_label": "采样频次",
+          "field_key": "field_863e6e0b",
+          "field_type": "text",
+          "target_block_id": "p_003",
+          "target_block_uid": "blk_3ab78858ed8a",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "有效期限",
+          "field_key": "field_5b41241e",
+          "field_type": "text",
+          "target_block_id": "p_004",
+          "target_block_uid": "blk_39cb2641417a",
+          "rule_recalled": false
+        },
+        {
+          "field_label": "报告图片",
+          "field_key": "image_02ff0175",
+          "field_type": "image",
+          "target_block_id": "img_001",
+          "target_block_uid": "blk_099ea3401592",
+          "rule_recalled": true
+        }
+      ]
+    }
+  ]
+}

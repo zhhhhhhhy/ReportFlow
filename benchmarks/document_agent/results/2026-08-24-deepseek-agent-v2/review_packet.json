@@ -1,0 +1,715 @@
+{
+  "review_contract": {
+    "contract_version": "reportflow-blind-review-v1",
+    "decisions": [
+      "accept",
+      "reject",
+      "uncertain"
+    ],
+    "instruction": "Judge only whether the proposed field and target are supported by the supplied evidence. Do not infer method identity or inspect gold files.",
+    "reviewer_type": "subagent-proxy-not-human",
+    "forbidden_packet_keys": [
+      "method",
+      "source",
+      "strategy",
+      "confidence",
+      "reason",
+      "rationale",
+      "requires_review",
+      "tool_trace",
+      "fallback_used",
+      "model",
+      "provider",
+      "latency",
+      "token_usage",
+      "gold",
+      "expected"
+    ]
+  },
+  "items": [
+    {
+      "review_id": "rev_123810dbf94798be",
+      "document_alias": "C05-02-dense",
+      "snapshot_sha256": "d94d4eb70621a723885f103354fcf3b885532dc910f8c2200912192d0adcd872",
+      "field_label": "项目名称",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ccaf5e12cf64"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ccaf5e12cf64",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_255c72417ff0",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_1407498eb0db9bee",
+      "document_alias": "C05-04-dense",
+      "snapshot_sha256": "59cf3329ed9e08a3d68ad01065f183f6933763f2ec5d20ccc6ab78eb8171a7ef",
+      "field_label": "委托单位",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_3c7d8822c8eb"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_3c7d8822c8eb",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_ba914561219e",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_432d6c58807099e0",
+      "document_alias": "C05-01-dense",
+      "snapshot_sha256": "f3b0a29e28da09357c864432a670a3e73f4a0cf7b33a3439cba7acef0d581f3a",
+      "field_label": "公司名称",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_28a241ccd19f"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_28a241ccd19f",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_8577d6d1744b",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_506a04828776bdfb",
+      "document_alias": "C05-02-dense",
+      "snapshot_sha256": "d94d4eb70621a723885f103354fcf3b885532dc910f8c2200912192d0adcd872",
+      "field_label": "报告编号",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ccaf5e12cf64"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ccaf5e12cf64",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_255c72417ff0",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_69aacbdcbfcea61e",
+      "document_alias": "C05-01-dense",
+      "snapshot_sha256": "f3b0a29e28da09357c864432a670a3e73f4a0cf7b33a3439cba7acef0d581f3a",
+      "field_label": "报告日期",
+      "field_type": "date",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_28a241ccd19f"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_28a241ccd19f",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_8577d6d1744b",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_89f84882a33c2f0e",
+      "document_alias": "C05-04-dense",
+      "snapshot_sha256": "59cf3329ed9e08a3d68ad01065f183f6933763f2ec5d20ccc6ab78eb8171a7ef",
+      "field_label": "规格型号",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_3c7d8822c8eb"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_3c7d8822c8eb",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_ba914561219e",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_c082d62968d132d7",
+      "document_alias": "C05-03-dense",
+      "snapshot_sha256": "a4e21aa6cef7c7c746c2ac4ede9666839b910190c3ed615f1d5601e7918f788a",
+      "field_label": "数量",
+      "field_type": "number",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ff34033a51c9"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ff34033a51c9",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_0534c73b4fe1",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_d3731a93b3f280e9",
+      "document_alias": "C05-04-dense",
+      "snapshot_sha256": "59cf3329ed9e08a3d68ad01065f183f6933763f2ec5d20ccc6ab78eb8171a7ef",
+      "field_label": "检验日期",
+      "field_type": "date",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_3c7d8822c8eb"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_3c7d8822c8eb",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_ba914561219e",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "委托单位：启明研究院  检验日期：2026-08-04  规格型号：QX-400  采样频次：每周一次  有效期限：十二个月"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_e4c9a021483cf182",
+      "document_alias": "C05-01-dense",
+      "snapshot_sha256": "f3b0a29e28da09357c864432a670a3e73f4a0cf7b33a3439cba7acef0d581f3a",
+      "field_label": "联系电话",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_28a241ccd19f"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_28a241ccd19f",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_8577d6d1744b",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "公司名称：远航检测有限公司  报告日期：2026-08-01  联系电话：021-55550001  负责人：张宁  风险等级：中"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_ed6b62215340a9a9",
+      "document_alias": "C05-03-dense",
+      "snapshot_sha256": "a4e21aa6cef7c7c746c2ac4ede9666839b910190c3ed615f1d5601e7918f788a",
+      "field_label": "样品名称",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ff34033a51c9"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ff34033a51c9",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_0534c73b4fe1",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_f1f1135354cdae20",
+      "document_alias": "C05-03-dense",
+      "snapshot_sha256": "a4e21aa6cef7c7c746c2ac4ede9666839b910190c3ed615f1d5601e7918f788a",
+      "field_label": "样品编号",
+      "field_type": "text",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ff34033a51c9"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ff34033a51c9",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_0534c73b4fe1",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "样品名称：复合材料试片  样品编号：SP-003  数量：12  批准人：周琪  复核意见：同意发布"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    },
+    {
+      "review_id": "rev_fa719a2d7f9230e2",
+      "document_alias": "C05-02-dense",
+      "snapshot_sha256": "d94d4eb70621a723885f103354fcf3b885532dc910f8c2200912192d0adcd872",
+      "field_label": "检测日期",
+      "field_type": "date",
+      "replace_mode": "after_label",
+      "target": {
+        "block_id": "p_002",
+        "block_uid": "blk_ccaf5e12cf64"
+      },
+      "evidence": [
+        {
+          "block_id": "p_001",
+          "block_uid": "blk_32aa67cc55be",
+          "block_type": "paragraph",
+          "order_index": 1,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "1 紧凑表头",
+          "context": {
+            "current_section": "1 紧凑表头"
+          },
+          "is_target": false
+        },
+        {
+          "block_id": "p_002",
+          "block_uid": "blk_ccaf5e12cf64",
+          "block_type": "paragraph",
+          "order_index": 2,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "1 紧凑表头"
+          },
+          "is_target": true
+        },
+        {
+          "block_id": "p_003",
+          "block_uid": "blk_255c72417ff0",
+          "block_type": "paragraph",
+          "order_index": 3,
+          "page_index": 1,
+          "section_title": "1 紧凑表头",
+          "text": "同一段落存在多个候选，必须进入复核。",
+          "context": {
+            "current_section": "1 紧凑表头",
+            "previous_paragraph": "项目名称：园区环境评估  检测日期：2026-08-02  报告编号：RF-2026-002  审核人：李然  执行标准：GB/T 19001"
+          },
+          "is_target": false
+        }
+      ],
+      "packet_complete": true,
+      "truncation_reasons": []
+    }
+  ]
+}

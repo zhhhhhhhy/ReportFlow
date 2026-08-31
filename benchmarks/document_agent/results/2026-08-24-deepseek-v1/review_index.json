@@ -1,0 +1,86 @@
+{
+  "rev_432d6c58807099e0": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_01a51ba8851b5308"
+    }
+  ],
+  "rev_69aacbdcbfcea61e": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_f001197ff04ea8f7"
+    }
+  ],
+  "rev_e4c9a021483cf182": [
+    {
+      "case_id": "C05-01-dense",
+      "method": "rules",
+      "candidate_id": "arc_e9234354ebfae960"
+    }
+  ],
+  "rev_123810dbf94798be": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_3d60d88b4a29eb06"
+    }
+  ],
+  "rev_fa719a2d7f9230e2": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_35cc6fe1d36ef2f0"
+    }
+  ],
+  "rev_506a04828776bdfb": [
+    {
+      "case_id": "C05-02-dense",
+      "method": "rules",
+      "candidate_id": "arc_a96fe431a4639f37"
+    }
+  ],
+  "rev_ed6b62215340a9a9": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_a4c0aee162a80cc8"
+    }
+  ],
+  "rev_f1f1135354cdae20": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_e943aebbefc24a88"
+    }
+  ],
+  "rev_c082d62968d132d7": [
+    {
+      "case_id": "C05-03-dense",
+      "method": "rules",
+      "candidate_id": "arc_7f2b456696b948ed"
+    }
+  ],
+  "rev_1407498eb0db9bee": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_f396a1ea6b4b88cc"
+    }
+  ],
+  "rev_d3731a93b3f280e9": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_6e7eb96031902d0b"
+    }
+  ],
+  "rev_89f84882a33c2f0e": [
+    {
+      "case_id": "C05-04-dense",
+      "method": "rules",
+      "candidate_id": "arc_09ab6426141e48ac"
+    }
+  ]
+}
